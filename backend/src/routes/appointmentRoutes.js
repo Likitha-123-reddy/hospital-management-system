@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { authenticate } from '../middleware/authMiddleware.js';
+import { allowRoles } from '../middleware/roleMiddleware.js';
+import { assignDoctor, createAppointment, listAppointments, listAssignableDoctors, updateAppointment } from '../controllers/appointmentController.js';
+const router = Router();
+router.use(authenticate);
+router.get('/doctors', allowRoles('receptionist'), listAssignableDoctors);
+router.get('/', allowRoles('patient', 'doctor', 'receptionist'), listAppointments);
+router.post('/', allowRoles('patient'), createAppointment);
+router.patch('/:id/assignment', allowRoles('receptionist'), assignDoctor);
+router.patch('/:id', allowRoles('patient', 'doctor', 'receptionist'), updateAppointment);
+export default router;

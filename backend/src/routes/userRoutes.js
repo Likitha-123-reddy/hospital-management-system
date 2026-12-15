@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { dashboard } from '../controllers/userController.js';
+import { authenticate } from '../middleware/authMiddleware.js';
+import { allowRoles } from '../middleware/roleMiddleware.js';
+const router = Router();
+router.get('/dashboard', authenticate, allowRoles('patient', 'doctor', 'receptionist', 'admin'), dashboard);
+router.get('/doctor', authenticate, allowRoles('doctor'), dashboard);
+router.get('/receptionist', authenticate, allowRoles('receptionist'), dashboard);
+router.get('/patient', authenticate, allowRoles('patient'), dashboard);
+export default router;

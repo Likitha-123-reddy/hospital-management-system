@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { adminLogin, bootstrap, decide, listPending } from '../controllers/adminController.js';
+import { authenticate } from '../middleware/authMiddleware.js';
+import { allowRoles } from '../middleware/roleMiddleware.js';
+const router = Router();
+router.post('/bootstrap', bootstrap);
+router.post('/login', adminLogin);
+router.use(authenticate, allowRoles('admin'));
+router.get('/pending', listPending);
+router.patch('/users/:id/approval', decide);
+export default router;
